@@ -1,3 +1,4 @@
+// shadcn/ui (https://ui.shadcn.com), Copyright (c) 2023 shadcn. MIT License, full text: licenses/shadcn-ui-LICENSE.md
 // Input component extends from shadcnui - https://ui.shadcn.com/docs/components/input
 
 import * as React from "react";

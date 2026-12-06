@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 
 import Navbar from "./sections/Navbar.jsx";
 import Hero from "./sections/Hero.jsx";
@@ -8,8 +8,45 @@ import Footer from "./sections/Footer.jsx";
 import Loader from "./components/Loader";
 
 // Pulls the tiptap/ProseMirror editor, emailjs and the WebGL galaxy out of the
-// initial bundle. The fallback matches the section's h-screen so CLS stays 0.
+// initial bundle. The placeholder matches the section's min-h-screen so CLS stays 0.
 const Contact = lazy(() => import("./sections/Contact.jsx"));
+
+// React.lazy alone still fetches the chunk right after first render, where it
+// competes with the hero for bandwidth. Hold the import until the visitor is
+// within one viewport of the section. The placeholder keeps id="contact" and
+// the section's height, so nav links and #contact deep links land correctly.
+const ContactSlot = () => {
+  const ref = useRef(null);
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    if (near) return;
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setNear(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "100% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+
+  const placeholder = <section id="contact" ref={ref} className="min-h-screen" />;
+  if (!near) return placeholder;
+  return (
+    <Suspense fallback={placeholder}>
+      <Contact />
+    </Suspense>
+  );
+};
 
 // Everything painted above the fold. The loader lifts once these have decoded.
 const CRITICAL_ASSETS = [
@@ -74,6 +111,11 @@ const App = () => {
 
   useEffect(() => {
     if (!loading) {
+      // The browser's own jump to a #section in the URL happens before React
+      // has rendered the page, so it never lands. Do it once layout is ready.
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (id) document.getElementById(id)?.scrollIntoView();
+
       // remove Loader from DOM only after its fade-out transition finishes
       const t = setTimeout(() => setShowLoader(false), 500); // match CSS duration
       return () => clearTimeout(t);
@@ -87,9 +129,7 @@ const App = () => {
         <Hero />
         <Projects />
         <About />
-        <Suspense fallback={<section id="contact" className="min-h-screen" />}>
-          <Contact />
-        </Suspense>
+        <ContactSlot />
       </main>
       <Footer />
 

@@ -1,0 +1,27 @@
+# Mogamat Yaseen Kannemeyer
+
+> Portfolio of Mogamat Yaseen Kannemeyer (Yaseen Kannemeyer), a full-stack developer based in Cape Town, South Africa, who focuses on front-end development. He builds web interfaces with React, Next.js, TypeScript and Tailwind CSS, and in his current internship works with .NET, C# and GitHub Actions CI/CD pipelines.
+
+The site is a single page; each section below is an anchor on the home page.
+
+## Site
+
+- [Home](https://mogamat-yaseen-kannemeyer.vercel.app/): Introduction and core tech stack
+- [Projects](https://mogamat-yaseen-kannemeyer.vercel.app/#projects): All projects, searchable and filterable by technology
+- [About](https://mogamat-yaseen-kannemeyer.vercel.app/#about): Background, focus and what he is learning
+- [Contact](https://mogamat-yaseen-kannemeyer.vercel.app/#contact): Contact form and social links
+- [CV (PDF)](https://mogamat-yaseen-kannemeyer.vercel.app/assets/Mogamat_Yaseen_Kannemeyer_CV.pdf): Curriculum vitae
+
+## Projects
+
+- [Awwwards-Style Cocktail Bar Website](https://gsap-cocktail-lab.vercel.app/): Animation-driven cocktail bar site built with GSAP and React, with scroll-synced video, SplitText character animation and parallax ([source](https://github.com/YaseenKannemeyer/gsap-cocktail-lab))
+- [3D Rotating Art Gallery](https://artwork-gallary.vercel.app/): Interactive Three.js gallery with six artworks in a 360-degree layout, raycast navigation and a mirror floor ([source](https://github.com/YaseenKannemeyer/Artwork-Gallary))
+- [Framer Motion: React Animation Blog](https://framer-motion-react-beta.vercel.app/): Next.js blog teaching React animation with Framer Motion, each concept paired with a live demo ([source](https://github.com/YaseenKannemeyer/framer-motion-react))
+- [How To React Hooks](https://how-to-react-hooks.vercel.app/): Next.js learning platform covering React Hooks with worked examples ([source](https://github.com/YaseenKannemeyer/how-to-react-hooks))
+- [CampusCompanion](https://github.com/YaseenKannemeyer/CampusCompanion): Desktop student-management application built with Java Swing and Apache Derby
+- [MyCiTi Bus App: UX Redesign Case Study](https://www.figma.com/proto/YYuOtxbjpZf5YxaIg5Gdql/MAF?node-id=0-1): UI/UX case study redesigning the MyCiTi bus mobile app in Figma
+
+## Profiles
+
+- [GitHub](https://github.com/YaseenKannemeyer): Source code for his projects
+- [LinkedIn](https://www.linkedin.com/in/yaseen-kannemeyer): Professional profile and experience

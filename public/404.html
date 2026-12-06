@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page not found | Yaseen Kannemeyer</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#030412" />
+    <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <!-- Static on purpose: Vercel serves this file with a 404 status for any
+         unknown path. Links are root-relative so a domain change needs no edit. -->
+    <style>
+      @font-face {
+        font-family: "Funnel Display";
+        font-style: normal;
+        font-weight: 300 800;
+        font-display: swap;
+        src: url("/fonts/funnel-display-latin.woff2") format("woff2");
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; }
+      body {
+        display: grid;
+        place-items: center;
+        padding: 2rem 1.25rem;
+        background: radial-gradient(ellipse at 50% 30%, #121633 0%, #030412 65%);
+        color: #fff;
+        font-family: "Funnel Display", system-ui, sans-serif;
+        text-align: center;
+      }
+      main { max-width: 34rem; }
+      .code {
+        margin: 0;
+        font-size: clamp(4.5rem, 18vw, 8rem);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: #bfdbfe;
+        text-shadow: 0 0 40px rgba(59, 130, 246, 0.45);
+      }
+      h1 { margin: 1rem 0 0.5rem; font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 600; }
+      p { margin: 0 auto; color: #a3a3a3; line-height: 1.6; }
+      nav ul {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;
+        margin: 2rem 0 0; padding: 0; list-style: none;
+      }
+      a {
+        display: inline-block;
+        padding: 0.6rem 1.1rem;
+        border: 1px solid #404040;
+        border-radius: 999px;
+        color: #e5e5e5;
+        text-decoration: none;
+        transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+      }
+      a:hover { border-color: #3b82f6; color: #93c5fd; }
+      a:focus-visible { outline: 2px solid #60a5fa; outline-offset: 3px; }
+      a.primary { background: #3b82f6; border-color: #3b82f6; color: #030412; font-weight: 600; }
+      a.primary:hover { background: #60a5fa; border-color: #60a5fa; color: #030412; }
+      @media (prefers-reduced-motion: reduce) { a { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="code" aria-hidden="true">404</p>
+      <h1>This page drifted off into space</h1>
+      <p>The page you were looking for doesn't exist or has moved. Everything on the site lives on the home page.</p>
+      <nav aria-label="Site sections">
+        <ul>
+          <li><a class="primary" href="/">Back to home</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#contact">Contact</a></li>
+          <li><a href="/assets/Mogamat_Yaseen_Kannemeyer_CV.pdf">CV (PDF)</a></li>
+        </ul>
+      </nav>
+    </main>
+  </body>
+</html>

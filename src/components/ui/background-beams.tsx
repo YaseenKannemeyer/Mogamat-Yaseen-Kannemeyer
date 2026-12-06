@@ -1,3 +1,4 @@
+// Adapted from Aceternity UI's Background Beams (https://ui.aceternity.com); licence: https://ui.aceternity.com/licence
 import React from "react";
 import { motion } from "motion/react";
 import { cn } from "../../lib/utils";

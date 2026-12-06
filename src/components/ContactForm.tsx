@@ -35,6 +35,33 @@ const EJS_SERVICE = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const EJS_TEMPLATE = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const EJS_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
+// ── Abuse limits ──────────────────────────────────────────────────────────────
+// Client-side only: they stop junk and accidental repeats, not a determined
+// attacker calling EmailJS directly. The EmailJS dashboard's allowed origins
+// and template escaping are the server-side half.
+const MAX_LEN = { name: 100, email: 254, subject: 150, message: 5000 };
+const MAX_HTML_LEN = 20000; // EmailJS rejects payloads over ~50 KB
+const COOLDOWN_MS = 60_000;
+const LAST_SENT_KEY = "contact:lastSentAt";
+
+const secondsUntilNextSend = () => {
+  try {
+    const last = Number(localStorage.getItem(LAST_SENT_KEY) ?? 0);
+    const remaining = COOLDOWN_MS - (Date.now() - last);
+    return remaining > 0 ? Math.ceil(remaining / 1000) : 0;
+  } catch {
+    return 0; // storage blocked (private mode): don't lock the form
+  }
+};
+
+const markSent = () => {
+  try {
+    localStorage.setItem(LAST_SENT_KEY, String(Date.now()));
+  } catch {
+    /* storage blocked: cooldown simply doesn't persist */
+  }
+};
+
 // ── Social links ──────────────────────────────────────────────────────────────
 const SOCIALS = [
   {
@@ -110,6 +137,8 @@ const ToolbarButton = ({
   <button
     type="button"
     title={title}
+    aria-label={title}
+    aria-pressed={active}
     onClick={onClick}
     className={cn(
       "flex items-center justify-center rounded px-2 py-1.5 transition-all duration-150",
@@ -250,28 +279,42 @@ const EditorToolbar = ({ editor }: { editor: Editor | null }) => {
 };
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
-const htmlToPlainText = (html: string) => {
-  const tmp = document.createElement("div");
-  tmp.innerHTML = html;
-  return tmp.textContent || tmp.innerText || "";
-};
+// DOMParser builds an inert document: no scripts run and no resources
+// (e.g. <img onerror>) load, unlike innerHTML on a live-document element.
+const htmlToPlainText = (html: string) =>
+  new DOMParser().parseFromString(html, "text/html").body.textContent ?? "";
 
 const inputCls =
   "w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-neutral-100 placeholder-neutral-600 outline-none transition-all duration-200 focus:border-blue-500/40 focus:bg-white/[0.07] focus:ring-2 focus:ring-blue-500/10";
 
+const labelCls =
+  "text-[10.5px] font-semibold uppercase tracking-[0.18em] text-neutral-400";
+
+// htmlFor gives a real <label>; labelId is for the rich-text editor, which a
+// <label> can't point at (it isn't an input), so it uses aria-labelledby.
 const Field = ({
   label,
+  htmlFor,
+  labelId,
   children,
   className,
 }: {
   label: string;
+  htmlFor?: string;
+  labelId?: string;
   children: React.ReactNode;
   className?: string;
 }) => (
   <div className={cn("flex flex-col gap-1.5", className)}>
-    <span className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
-      {label}
-    </span>
+    {htmlFor ? (
+      <label htmlFor={htmlFor} className={labelCls}>
+        {label}
+      </label>
+    ) : (
+      <span id={labelId} className={labelCls}>
+        {label}
+      </span>
+    )}
     {children}
   </div>
 );
@@ -281,6 +324,7 @@ export function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
+  const [honeypot, setHoneypot] = useState(""); // humans never see this field
   const [sent, setSent] = useState<"idle" | "sending" | "error" | "done">(
     "idle",
   );
@@ -308,34 +352,69 @@ export function ContactForm() {
       attributes: {
         class:
           "prose prose-sm prose-invert max-w-none min-h-[130px] px-3.5 py-3 text-sm text-neutral-200 focus:outline-none",
+        role: "textbox",
+        "aria-multiline": "true",
+        "aria-labelledby": "contact-message-label",
       },
     },
   });
 
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!editor) return;
+    if (!editor || sent === "sending") return;
+    setErrorMsg(null);
 
     const messageHtml = editor.getHTML();
-    const messagePlain = htmlToPlainText(messageHtml);
+    const messagePlain = htmlToPlainText(messageHtml).trim();
+    const fromName = name.trim();
+    const fromEmail = email.trim();
+    const subjectLine = subject.trim();
+
+    // A bot filled the hidden field: report success so it moves on, send nothing.
+    if (honeypot) {
+      setSent("done");
+      return;
+    }
+
+    const problem = !fromName || !subjectLine
+      ? "Please fill in your name and a subject."
+      : !messagePlain
+        ? "Please write a message."
+        : fromName.length > MAX_LEN.name ||
+            fromEmail.length > MAX_LEN.email ||
+            subjectLine.length > MAX_LEN.subject
+          ? "One of the fields is too long."
+          : messagePlain.length > MAX_LEN.message ||
+              messageHtml.length > MAX_HTML_LEN
+            ? `Please keep your message under ${MAX_LEN.message.toLocaleString()} characters.`
+            : null;
+    const wait = problem ? 0 : secondsUntilNextSend();
+
+    if (problem || wait) {
+      setErrorMsg(
+        problem ??
+          `You just sent a message. You can send another in ${wait}s.`,
+      );
+      return;
+    }
 
     setSent("sending");
-    setErrorMsg(null);
 
     try {
       await emailjs.send(
         EJS_SERVICE,
         EJS_TEMPLATE,
         {
-          from_name: name,
-          from_email: email,
-          subject,
+          from_name: fromName,
+          from_email: fromEmail,
+          subject: subjectLine,
           message: messagePlain,
           message_html: messageHtml,
         },
         EJS_KEY,
       );
 
+      markSent();
       setSent("done");
       setTimeout(() => {
         setSent("idle");
@@ -400,48 +479,75 @@ export function ContactForm() {
       {/* Form */}
       <form onSubmit={handleSend} className="relative space-y-4 px-7 py-6">
         <div className="grid grid-cols-2 gap-3.5">
-          <Field label="Name">
+          <Field label="Name" htmlFor="contact-name">
             <input
+              id="contact-name"
+              name="name"
+              autoComplete="name"
               className={inputCls}
               placeholder="Jane Smith"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              maxLength={MAX_LEN.name}
               required
             />
           </Field>
-          <Field label="Email">
+          <Field label="Email" htmlFor="contact-email">
             <input
+              id="contact-email"
+              name="email"
+              autoComplete="email"
               className={inputCls}
               placeholder="jane@example.com"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              maxLength={MAX_LEN.email}
               required
             />
           </Field>
         </div>
 
-        <Field label="Subject">
+        <Field label="Subject" htmlFor="contact-subject">
           <input
+            id="contact-subject"
+            name="subject"
             className={inputCls}
             placeholder="What's this about?"
             type="text"
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
+            maxLength={MAX_LEN.subject}
             required
           />
         </Field>
 
-        <Field label="Message">
+        {/* Honeypot: off-screen and out of the tab order. Bots fill every
+            input; a value here means the submission is dropped. */}
+        <div aria-hidden="true" className="sr-only">
+          <input
+            type="text"
+            name="b_hp"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
+        </div>
+
+        <Field label="Message" labelId="contact-message-label">
           <div className="overflow-hidden rounded-lg border border-white/10 bg-white/5 transition-all duration-200 focus-within:border-blue-500/40 focus-within:ring-2 focus-within:ring-blue-500/10">
             <EditorToolbar editor={editor} />
             <EditorContent editor={editor} />
           </div>
         </Field>
 
-        {sent === "error" && errorMsg && (
-          <p className="rounded-lg border border-red-500/20 bg-red-500/10 px-3.5 py-2 text-[12px] text-red-400">
+        {errorMsg && (
+          <p
+            role="alert"
+            className="rounded-lg border border-red-500/20 bg-red-500/10 px-3.5 py-2 text-[12px] text-red-400"
+          >
             {errorMsg}
           </p>
         )}
@@ -485,7 +591,13 @@ export function ContactForm() {
 
         <div className="flex items-center justify-between pt-0.5">
           <p className="text-[11px] text-neutral-400">
-            Delivered via <span className="text-neutral-300">EmailJS</span>
+            Sent via <span className="text-neutral-300">EmailJS</span> ·{" "}
+            <a
+              href="/privacy.html"
+              className="text-neutral-300 underline underline-offset-2 hover:text-blue-400"
+            >
+              Privacy notice
+            </a>
           </p>
           <div className="flex items-center gap-3">
             {SOCIALS.map((s) => (

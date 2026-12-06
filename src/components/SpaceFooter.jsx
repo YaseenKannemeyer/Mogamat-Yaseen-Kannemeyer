@@ -268,6 +268,25 @@ const styles = `
     animation: sf-pulse-dot 2s ease-in-out infinite;
   }
   
+  .sf-legal {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .sf-privacy {
+    font-size: 11px;
+    color: rgba(147,197,253,0.75);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color 0.2s;
+  }
+
+  .sf-privacy:hover,
+  .sf-privacy:focus-visible {
+    color: #93c5fd;
+  }
+
   .sf-copyright {
     font-size: 9px;
     font-weight: 300;
@@ -643,7 +662,12 @@ export default function SpaceFooter() {
               {CONFIG.statusText}
             </div>
 
-            <span className="sf-copyright">&copy; MY .KANNEMEYER</span>
+            <span className="sf-legal">
+              <a href="/privacy.html" className="sf-privacy">
+                Privacy
+              </a>
+              <span className="sf-copyright">&copy; MY .KANNEMEYER</span>
+            </span>
           </div>
         </div>
       </footer>

@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ExpandableCard } from "../components/ExpandableCard";
 import { BackgroundWrapper } from "../components/ProjectBackground";
 import { motion, AnimatePresence } from "motion/react";
+import { onProjectFilter } from "../lib/project-filter";
 
 const allTags = [
   "All",
@@ -22,6 +23,36 @@ const Projects = () => {
   const [search, setSearch] = useState("");
   const [activeTag, setActiveTag] = useState("All");
   const [searchOpen, setSearchOpen] = useState(false);
+  const headingRef = useRef(null);
+
+  // A hero tech icon was clicked: show its projects and bring the list into view.
+  useEffect(
+    () =>
+      onProjectFilter((tag) => {
+        setActiveTag(tag);
+        setSearch("");
+        setSearchOpen(false);
+
+        const section = document.getElementById("projects");
+        if (!section) return;
+        // Same offset as the navbar links: only the fixed top bar's height.
+        const bar = document.querySelector(".mobile-glow-bar div.flex");
+        const top =
+          section.getBoundingClientRect().top +
+          window.scrollY -
+          (bar?.offsetHeight ?? 0);
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+        // Keyboard and screen-reader users land on the section, not back in the hero.
+        headingRef.current?.focus({ preventScroll: true });
+      }),
+    [],
+  );
+
+  // A tag picked from the hero may not be one of the curated pills; show it anyway.
+  const tags = allTags.includes(activeTag) ? allTags : [...allTags, activeTag];
 
   return (
     <BackgroundWrapper>
@@ -36,6 +67,8 @@ const Projects = () => {
           <div className="flex flex-col gap-1">
             <h2
               id="projects-heading"
+              ref={headingRef}
+              tabIndex={-1}
               className="text-4xl md:text-5xl font-bold text-white leading-tight"
             >
               Projects
@@ -117,10 +150,11 @@ const Projects = () => {
 
         {/* Filter Tags */}
         <div className="flex items-center justify-center flex-wrap gap-2">
-          {allTags.map((tag) => (
+          {tags.map((tag) => (
             <button
               key={tag}
               onClick={() => setActiveTag(tag)}
+              aria-pressed={activeTag === tag}
               className={`px-3 py-1 rounded-full text-xs font-mono border transition-all duration-200 ${
                 activeTag === tag
                   ? "bg-blue-600 border-blue-600 text-white shadow-[0_0_12px_rgba(59,130,246,0.5)]"

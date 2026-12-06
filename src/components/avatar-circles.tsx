@@ -1,4 +1,6 @@
 "use client";
+// Adapted from Magic UI's Avatar Circles (https://magicui.design), Copyright (c) Magic UI.
+// MIT License, full text: licenses/magic-ui-LICENSE.md
 
 import { cn } from "../lib/utils";
 import { useState } from "react";
@@ -147,8 +149,8 @@ export const AvatarCircles = ({
               }}
             >
               <img
-                src="https://flagcdn.com/32x24/za.png"
-                srcSet="https://flagcdn.com/32x24/za.png 1x, https://flagcdn.com/48x36/za.png 1.5x"
+                src="/assets/flags/za-32x24.png"
+                srcSet="/assets/flags/za-32x24.png 1x, /assets/flags/za-48x36.png 1.5x"
                 width="28"
                 height="21"
                 alt="South Africa"

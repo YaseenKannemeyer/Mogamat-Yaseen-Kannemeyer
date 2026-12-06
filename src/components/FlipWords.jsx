@@ -1,4 +1,5 @@
 "use client";
+// Adapted from Aceternity UI's Flip Words (https://ui.aceternity.com); licence: https://ui.aceternity.com/licence
 import React, { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { twMerge } from "tailwind-merge";

@@ -1,3 +1,4 @@
+// shadcn/ui (https://ui.shadcn.com), Copyright (c) 2023 shadcn. MIT License, full text: licenses/shadcn-ui-LICENSE.md
 // Label component extends from shadcnui - https://ui.shadcn.com/docs/components/label
 
 

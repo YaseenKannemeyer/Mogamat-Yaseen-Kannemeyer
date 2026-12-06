@@ -13,20 +13,29 @@ export default defineConfig({
   ].filter(Boolean),
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "src"),
+      "@": path.resolve(import.meta.dirname, "src"),
     },
   },
   build: {
     chunkSizeWarningLimit: 700,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          if (!id.includes("node_modules")) return;
-          if (id.includes("/node_modules/motion")) return "motion";
-          if (id.includes("/node_modules/react-dom")) return "react-vendor";
-          if (id.includes("@tiptap") || id.includes("prosemirror"))
-            return "editor";
-          if (id.includes("/node_modules/ogl")) return "gl";
+        // A group also captures its modules' dependencies, so the group that
+        // claims a shared module first wins. react-vendor has the top priority
+        // so react stays out of the lazy editor chunk: with manualChunks the
+        // editor group claimed react through @tiptap/react, and the entry then
+        // downloaded the whole tiptap chunk on every visit.
+        codeSplitting: {
+          groups: [
+            {
+              name: "react-vendor",
+              test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+              priority: 3,
+            },
+            { name: "motion", test: /node_modules[\\/]motion/, priority: 2 },
+            { name: "editor", test: /@tiptap|prosemirror/, priority: 1 },
+            { name: "gl", test: /node_modules[\\/]ogl[\\/]/, priority: 1 },
+          ],
         },
       },
     },

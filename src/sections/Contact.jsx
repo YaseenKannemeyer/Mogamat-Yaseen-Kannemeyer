@@ -1,4 +1,4 @@
-import { ContactForm } from "../components/ContatcForm";
+import { ContactForm } from "../components/ContactForm";
 import Galaxy from "../components/GalaxyBackground";
 
 const Contact = () => {

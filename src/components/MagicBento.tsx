@@ -1,4 +1,6 @@
 "use client";
+// Adapted from React Bits (https://reactbits.dev), Copyright (c) 2026 David Haz.
+// MIT + Commons Clause License Condition v1.0, full text: licenses/react-bits-LICENSE.md
 
 import React, { useRef, useEffect, useCallback } from "react";
 
@@ -28,13 +30,13 @@ const cardData: BentoCardProps[] = [
     color: "#060010",
     title: "Hi, I'm Yaseen 👋",
     description:
-      "A South African Applications Development student passionate about crafting modern, high-performance interfaces. I love building responsive layouts, smooth animations, and meaningful UI interactions that elevate user experience.",
+      "A South African full-stack developer who leans front-end. I love crafting modern, high-performance interfaces: responsive layouts, smooth animations, and meaningful UI interactions that elevate user experience.",
     label: "About Me",
     icon: "✦",
   },
   {
     color: "#060010",
-    title: "Frontend Passion",
+    title: "Front-end First",
     description:
       "Self-taught in React, TypeScript & Tailwind. I spend most of my time experimenting with motion design, component architecture, and performance-driven UI engineering.",
     label: "What I Love",
@@ -52,7 +54,7 @@ const cardData: BentoCardProps[] = [
     color: "#060010",
     title: "Currently Learning",
     description:
-      "Deep-diving into Next.js, Framer Motion, and micro-interaction systems to make interfaces feel alive and intuitive.",
+      "In my internship: .NET and C# on the back end, and CI/CD pipelines with GitHub Actions. On the front end, Next.js and motion design.",
     label: "Focus",
     icon: "🔭",
   },
@@ -60,7 +62,7 @@ const cardData: BentoCardProps[] = [
     color: "#060010",
     title: "Let's Collaborate",
     description:
-      "Open to frontend projects and opportunities where I can contribute to meaningful products while growing as a UI engineer.",
+      "Open to full-stack and front-end roles where I can contribute to meaningful products.",
     label: "Work Together",
     icon: "🤝",
   },

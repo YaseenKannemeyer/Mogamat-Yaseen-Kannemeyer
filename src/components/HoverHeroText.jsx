@@ -9,16 +9,17 @@ const HoverHeroText = () => {
       Hi, I'm{" "}
       <span className="text-blue-200 font-bold">Yaseen Kannemeyer</span>{" "}
     </>,
-    "A front-end developer based in Cape Town, South Africa, focused on React, TypeScript and UI/UX design.",
+    "A full-stack developer based in Cape Town, South Africa, focused on front-end development and UI/UX design.",
     <>
-      I build with <span className="text-blue-200 font-semibold">React</span>{" "}
-      and <span className="text-blue-200 font-semibold">Tailwind CSS</span>, and
-      I enjoy exploring modern UI tools like{" "}
-      <span className="text-blue-200 font-semibold">shadcn/ui</span>. I'm in the
-      final year of my Applications Development diploma, studying{" "}
-      <span className="text-blue-200 font-semibold">Java</span>, and always
-      experimenting to make better web experiences. I love turning ideas into
-      clean, interactive web experiences.
+      I build interfaces with{" "}
+      <span className="text-blue-200 font-semibold">React</span>,{" "}
+      <span className="text-blue-200 font-semibold">TypeScript</span> and{" "}
+      <span className="text-blue-200 font-semibold">Tailwind CSS</span>. In my
+      current internship I work across the stack with{" "}
+      <span className="text-blue-200 font-semibold">.NET</span> and{" "}
+      <span className="text-blue-200 font-semibold">C#</span>, and ship through{" "}
+      <span className="text-blue-200 font-semibold">GitHub Actions</span> CI/CD
+      pipelines. I love turning ideas into clean, interactive web experiences.
     </>,
   ];
 
