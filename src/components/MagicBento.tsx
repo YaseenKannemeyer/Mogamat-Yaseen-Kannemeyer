@@ -46,7 +46,7 @@ const cardData: BentoCardProps[] = [
     color: "#060010",
     title: "Diploma in App Dev",
     description:
-      "Studying software engineering with a strong foundation in Java, IT principles, and full-stack development practices.",
+      "Completed my Diploma in ICT: Application Development at CPUT in 2026, with a strong foundation in Java, C# and full-stack development.",
     label: "Education",
     icon: "🎓",
   },
@@ -54,7 +54,7 @@ const cardData: BentoCardProps[] = [
     color: "#060010",
     title: "Currently Learning",
     description:
-      "In my internship: .NET and C# on the back end, and CI/CD pipelines with GitHub Actions. On the front end, Next.js and motion design.",
+      "In my internship: moving C# services to .NET 10, building Vue and Quasar features, and writing Playwright tests. Next up: deploying on Azure.",
     label: "Focus",
     icon: "🔭",
   },
@@ -62,7 +62,7 @@ const cardData: BentoCardProps[] = [
     color: "#060010",
     title: "Let's Collaborate",
     description:
-      "Open to full-stack and front-end roles where I can contribute to meaningful products.",
+      "Open to junior full-stack, .NET and front-end roles from February 2027.",
     label: "Work Together",
     icon: "🤝",
   },

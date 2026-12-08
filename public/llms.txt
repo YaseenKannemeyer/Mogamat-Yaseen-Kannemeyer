@@ -1,6 +1,6 @@
 # Mogamat Yaseen Kannemeyer
 
-> Portfolio of Mogamat Yaseen Kannemeyer (Yaseen Kannemeyer), a full-stack developer based in Cape Town, South Africa, who focuses on front-end development. He builds web interfaces with React, Next.js, TypeScript and Tailwind CSS, and in his current internship works with .NET, C# and GitHub Actions CI/CD pipelines.
+> Portfolio of Mogamat Yaseen Kannemeyer (Yaseen Kannemeyer), a full-stack developer based in Cape Town, South Africa, who focuses on front-end development. He builds web interfaces with React, Next.js, TypeScript and Tailwind CSS, In his current internship he migrates C# services from .NET Framework 4.8 to .NET 10 and builds Vue/Quasar features with Playwright tests; in his own projects he ships Spring Boot APIs through GitHub Actions CI/CD.
 
 The site is a single page; each section below is an anchor on the home page.
 

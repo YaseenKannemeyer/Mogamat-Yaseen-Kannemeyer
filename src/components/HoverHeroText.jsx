@@ -15,11 +15,13 @@ const HoverHeroText = () => {
       <span className="text-blue-200 font-semibold">React</span>,{" "}
       <span className="text-blue-200 font-semibold">TypeScript</span> and{" "}
       <span className="text-blue-200 font-semibold">Tailwind CSS</span>. In my
-      current internship I work across the stack with{" "}
-      <span className="text-blue-200 font-semibold">.NET</span> and{" "}
-      <span className="text-blue-200 font-semibold">C#</span>, and ship through{" "}
-      <span className="text-blue-200 font-semibold">GitHub Actions</span> CI/CD
-      pipelines. I love turning ideas into clean, interactive web experiences.
+      internship I&apos;m moving{" "}
+      <span className="text-blue-200 font-semibold">C#</span> services to{" "}
+      <span className="text-blue-200 font-semibold">.NET 10</span>, and in my
+      own projects I ship{" "}
+      <span className="text-blue-200 font-semibold">Spring Boot</span> APIs
+      through <span className="text-blue-200 font-semibold">GitHub Actions</span>{" "}
+      CI/CD. I love turning ideas into clean, interactive web experiences.
     </>,
   ];
 
