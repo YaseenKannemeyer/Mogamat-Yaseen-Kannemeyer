@@ -14,6 +14,12 @@ The site is a single page; each section below is an anchor on the home page.
 
 ## Projects
 
+- [GuiltFreeCookie](https://guiltfreecookie.me): Full-stack e-commerce shop with a Vue 3 storefront and a Spring Boot 4 API on Java 25: PayFast payments, courier booking, admin dashboard, GitHub Actions CI/CD, Docker and live monitoring ([source](https://github.com/YaseenKannemeyer/GuiltFreeCookie))
+- [UniExchange](https://uniexchange-rust.vercel.app): Verified-student marketplace for CPUT, built by a team of five with Spring Boot and React + TypeScript; he built sign-up verification, the wallet, reviews and moderation ([source](https://github.com/YaseenKannemeyer/UniExchange))
+- [todo-skills](https://github.com/YaseenKannemeyer/claude-code-skills): Open-source Claude Code plugin of 11 skills he wrote; /todo plans a project as phases and runs each through a checklist skill (security, performance, polish, SEO, legal), with evals
+- [Mlangeni Catering](https://mlangeni-zeta.vercel.app): Team-built catering booking and menu system in Next.js and Supabase; he built the menu editor, the customer menu builder and testimonials ([source](https://github.com/YaseenKannemeyer/mlangeni))
+- [Couple Goals](https://github.com/YaseenKannemeyer/couples-budget): Budgeting app for couples in Expo / React Native and Supabase, with shared and private budgets (in development)
+- [Lena Marais Photography (concept)](https://photo-lake-tau.vercel.app): Concept photography portfolio in Astro with GSAP ScrollTrigger and Lenis ([source](https://github.com/YaseenKannemeyer/photo))
 - [Awwwards-Style Cocktail Bar Website](https://gsap-cocktail-lab.vercel.app/): Animation-driven cocktail bar site built with GSAP and React, with scroll-synced video, SplitText character animation and parallax ([source](https://github.com/YaseenKannemeyer/gsap-cocktail-lab))
 - [3D Rotating Art Gallery](https://artwork-gallary.vercel.app/): Interactive Three.js gallery with six artworks in a 360-degree layout, raycast navigation and a mirror floor ([source](https://github.com/YaseenKannemeyer/Artwork-Gallary))
 - [Framer Motion: React Animation Blog](https://framer-motion-react-beta.vercel.app/): Next.js blog teaching React animation with Framer Motion, each concept paired with a live demo ([source](https://github.com/YaseenKannemeyer/framer-motion-react))

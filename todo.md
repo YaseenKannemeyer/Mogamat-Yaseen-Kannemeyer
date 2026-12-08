@@ -75,8 +75,8 @@ Done when: the new domain serves the site over HTTPS, the old URL redirects, Sea
 Goal: the site presents you as a full-stack developer focused on front-end, with your internship and this year's work.
 - [x] 7.1 Hero intro rewritten: full-stack developer focused on front-end, naming .NET, C# and GitHub Actions CI/CD from the internship (src/components/HoverHeroText.jsx). Dropped the "final year of my diploma" and shadcn/ui lines; checked in screenshots at 1280 px and 390 px
 - [!] 7.2 Work experience section added for the internship: role, company, dates (started about Aug 2026, 6 months, shown as "Present" until it ends), stack and what you worked on
-- [!] 7.3 This year's projects added to the project list, each with title, description, tags, screenshot and live/GitHub links
-- [!] 7.4 Project filter tags cover the new projects, and tag names are consistent across cards — the existing 6 cards are already consistent; finish when 7.3's projects arrive
+- [x] 7.3 This year's projects added to the project list, each with title, description, tags, screenshot and live/GitHub links: GuiltFreeCookie, UniExchange, todo-skills (Claude Code plugin), Mlangeni, Couple Goals, Lena Marais (concept); llms.txt and JSON-LD updated
+- [x] 7.4 Project filter tags cover the new projects, and tag names are consistent across cards — the existing 6 cards are already consistent; finish when 7.3's projects arrive
 - [x] 7.5 Search and share text matches the new positioning: title, meta description (157 chars), Open Graph/Twitter, JSON-LD jobTitle/occupation/skills/knowsAbout (JSON still parses), noscript fallback, site.webmanifest
 Done when: lint, typecheck and build pass; hero, experience and projects show the new content on desktop and mobile.
 

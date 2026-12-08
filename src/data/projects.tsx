@@ -6,6 +6,272 @@
  */
 export const projects = [
   {
+    description: "Spring Boot • Vue 3 • Full-Stack E-commerce",
+    title: "GuiltFreeCookie — Online Bakery Shop",
+    tags: [
+      "Java",
+      "Spring Boot",
+      "Vue",
+      "SQL",
+      "Docker",
+      "GitHub Actions",
+      "Azure",
+    ],
+    src: "/assets/projectimages/guiltfreecookie.webp",
+    ctaText: "View Live",
+    ctaLink: "https://guiltfreecookie.me",
+    githubText: "GitHub" as string | undefined,
+    githubLink: "https://github.com/YaseenKannemeyer/GuiltFreeCookie" as
+      | string
+      | undefined,
+    content: () => (
+      <p>
+        A full-stack online shop for a small-batch, low-sugar cookie bakery in
+        Cape Town: a Vue 3 storefront and a Spring Boot 4 API on Java 25, backed
+        by MySQL. It runs as a live demo shop, with payments and courier
+        bookings going through the PayFast and ShipLogic sandboxes. <br />
+        <br />
+        This was a group project. I built the entire frontend, plus payments,
+        delivery, monitoring, hosting and most of the backend. <br />
+        <br />
+        <strong>Key features:</strong>
+        <br />
+        • Catalogue, search, reviews, and guest carts that merge on sign-in
+        <br />
+        • Checkout with stock reservation, released by a scheduled job if the
+        order isn&apos;t paid in time
+        <br />
+        • PayFast payments, including the case where a payment arrives for an
+        already-cancelled order
+        <br />
+        • Live courier quotes and booking, PUDO lockers, and South African
+        address search
+        <br />
+        • PDF invoices and receipts, and order and shipping emails
+        <br />
+        • Admin dashboard: orders, refunds, waybills, stock, discount codes,
+        analytics and the email log
+        <br />
+        <br />
+        <strong>Engineering:</strong>
+        <br />
+        • Spring Security with JWT, rate limiting and a Content Security Policy
+        <br />
+        • 78 backend test classes covering orders, payments, shipping and
+        security
+        <br />
+        • GitHub Actions CI/CD: every push and pull request is tested, the
+        staging branch deploys automatically, and production deploys only from
+        main
+        <br />
+        • Dockerised API, first on Azure and now on Render, with the storefront
+        on Vercel
+        <br />
+        • Monitoring with Sentry, Grafana Cloud and Better Stack, plus a public
+        status page
+      </p>
+    ),
+  },
+  {
+    description: "Spring Boot • React • TypeScript • Team Project",
+    title: "UniExchange — CPUT Student Marketplace",
+    tags: [
+      "Java",
+      "Spring Boot",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "SQL",
+      "Azure",
+    ],
+    src: "/assets/projectimages/uniexchange.webp",
+    ctaText: "View Live",
+    ctaLink: "https://uniexchange-rust.vercel.app",
+    githubText: "GitHub" as string | undefined,
+    githubLink: "https://github.com/YaseenKannemeyer/UniExchange" as
+      | string
+      | undefined,
+    content: () => (
+      <p>
+        A marketplace where CPUT students buy, sell and swap with each other.
+        Only someone who can prove they hold a CPUT email address can sign up,
+        which keeps listings relevant to campus and cuts down on scams. Built by
+        a team of five with a Spring Boot 4 API (Java 25, Spring Security, JWT,
+        MySQL) and a React 19 + TypeScript frontend. <br />
+        <br />
+        <strong>My part:</strong>
+        <br />
+        • Sign-up and email verification-code screens, and the check that only
+        accepts CPUT student emails
+        <br />
+        • The wallet: the transaction service and student-to-student transfers
+        <br />
+        • Reviews, and the admin moderation pages for reports, reviews and
+        users
+        <br />
+        • Set up the frontend for the team: routed every page, assigned an owner
+        to each, and wrote the rules that kept five people from overwriting
+        each other&apos;s code
+        <br />
+        • Wrote the Azure and Vercel deployment guide
+        <br />
+        <br />
+        Wallet purchases use escrow: the buyer&apos;s money is held until they
+        confirm they have the item, and either side can cancel for a full
+        refund before then.
+      </p>
+    ),
+  },
+  {
+    description: "Claude Code • AI Agent Skills • Open Source Plugin",
+    title: "todo-skills — Claude Code Skills Plugin",
+    tags: ["Claude Code", "AI", "Developer Tools"],
+    src: "/assets/projectimages/claude-code-skills.webp",
+    ctaText: "GitHub",
+    ctaLink: "https://github.com/YaseenKannemeyer/claude-code-skills",
+    githubText: undefined as string | undefined,
+    githubLink: undefined as string | undefined,
+    content: () => (
+      <p>
+        Eleven skills I wrote for Claude Code, published as an open-source
+        plugin that anyone can install with two commands. <br />
+        <br />
+        <strong>/todo</strong> is the entry point. It reads a project, writes a
+        todo.md with the work grouped into phases, and labels each phase with
+        the skill that handles it. Then it works through the phases in order,
+        ticking items off as it goes. Because the file is the record of
+        progress, a later session picks up exactly where the last one stopped.
+        <br />
+        <br />
+        <strong>The ten checklist skills it runs:</strong>
+        <br />
+        • security-docs and security-hardening
+        <br />
+        • performance-quick-wins, with before-and-after numbers
+        <br />
+        • app-polish and lottie-animations
+        <br />
+        • logo-and-app-icons and award-website
+        <br />
+        • seo-technical-audit and seo-keyword-research
+        <br />
+        • legal-compliance (POPIA, GDPR, cookies, licences)
+        <br />
+        <br />
+        Every skill has eval cases that test it does the right thing. I used
+        them on this portfolio: the screenshot is its real todo.md, where
+        Lighthouse went from 76 to 86 and high-severity npm vulnerabilities from
+        32 to 0.
+      </p>
+    ),
+  },
+  {
+    description: "Next.js • Supabase • Booking & Menu System",
+    title: "Mlangeni Catering — Booking & Menu Builder",
+    tags: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS"],
+    src: "/assets/projectimages/mlangeni-catering.webp",
+    ctaText: "View Live",
+    ctaLink: "https://mlangeni-zeta.vercel.app",
+    githubText: "GitHub" as string | undefined,
+    githubLink: "https://github.com/YaseenKannemeyer/mlangeni" as
+      | string
+      | undefined,
+    content: () => (
+      <p>
+        A booking and menu management system for a catering business, built by
+        a team in Next.js with Supabase (Postgres, Auth and Storage). <br />
+        <br />
+        <strong>My part:</strong>
+        <br />
+        • Admin menu editor: create, edit and delete dishes, upload photos to
+        Supabase Storage, and manage premade packages
+        <br />
+        • Customer menu builder: a step-by-step flow (starters, mains, desserts,
+        beverages, event details, quote) with a live running total
+        <br />
+        • Prevented double bookings with a secure database function that checks
+        dates and sessions, and enforced the advance-booking rules
+        <br />
+        • Testimonials: only customers whose event has already happened can
+        leave a review, enforced in the database, with an admin approval queue
+        <br />
+        • PayFast sandbox payments
+        <br />
+        • The landing page hero, navbar, footer and testimonials, animated with
+        Framer Motion
+      </p>
+    ),
+  },
+  {
+    description: "Expo • React Native • Supabase • Mobile App",
+    title: "Couple Goals — Budgeting App for Couples",
+    tags: ["React Native", "Expo", "TypeScript", "Supabase", "PostgreSQL"],
+    src: "/assets/projectimages/couple-goals.webp",
+    ctaText: "GitHub",
+    ctaLink: "https://github.com/YaseenKannemeyer/couples-budget",
+    githubText: undefined as string | undefined,
+    githubLink: undefined as string | undefined,
+    content: () => (
+      <p>
+        A budgeting app for couples, in development. There&apos;s one shared
+        budget for life together, plus a private space for each partner: the
+        other partner sees the balance, never the contents. <br />
+        <br />
+        One Expo and React Native codebase runs on iOS, Android and the web.
+        Supabase handles the database, sign-in and live sync between partners.
+        <br />
+        <br />
+        <strong>Highlights:</strong>
+        <br />
+        • Shared and private budgets, income, bills, goals and a cash-flow
+        forecast
+        <br />
+        • Privacy enforced in the database, not just the UI, with tests for the
+        migrations and privacy rules
+        <br />
+        • TanStack Query, zod validation and i18next, ready for more languages
+        <br />
+        • A written launch plan: private beta on TestFlight and Google Play
+        closed testing
+      </p>
+    ),
+  },
+  {
+    description: "Astro • GSAP • Concept Portfolio Site",
+    title: "Lena Marais — Photography Portfolio (Concept)",
+    tags: ["Astro", "GSAP", "React", "TypeScript", "Tailwind CSS", "Animations"],
+    src: "/assets/projectimages/lena-marais-photography.webp",
+    ctaText: "View Live",
+    ctaLink: "https://photo-lake-tau.vercel.app",
+    githubText: "GitHub" as string | undefined,
+    githubLink: "https://github.com/YaseenKannemeyer/photo" as
+      | string
+      | undefined,
+    content: () => (
+      <p>
+        A concept portfolio for a fictional Cape Town photographer, built to
+        show front-end and motion work. Four series of photographs, a dark
+        &quot;darkroom&quot; theme, and the photographs carry the colour. <br />
+        <br />
+        <strong>Key features:</strong>
+        <br />
+        • A pinned section where vertical scrolling pans six prints sideways
+        (GSAP ScrollTrigger and Lenis)
+        <br />
+        • The hero fades up like a print developing, and each photograph
+        reveals behind a thin exposure line
+        <br />
+        • Astro static output with small React islands, responsive WebP images
+        and self-hosted fonts
+        <br />
+        • Respects reduced motion: no smooth scrolling, and the pan becomes a
+        plain sideways strip
+        <br />
+        • Playwright scroll checks and Lighthouse audits
+      </p>
+    ),
+  },
+  {
     description: "GSAP • React • Interactive Cocktail Experience",
     title: "Awwwards-Style Cocktail Bar Website",
     tags: [
