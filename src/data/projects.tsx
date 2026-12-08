@@ -31,8 +31,8 @@ export const projects = [
         by MySQL. It runs as a live demo shop, with payments and courier
         bookings going through the PayFast and ShipLogic sandboxes. <br />
         <br />
-        This was a group project. I built the entire frontend, plus payments,
-        delivery, monitoring, hosting and most of the backend. <br />
+        I built the entire frontend, plus payments, delivery, monitoring, hosting
+        and most of the backend. <br />
         <br />
         <strong>Key features:</strong>
         <br />

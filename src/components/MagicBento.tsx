@@ -62,7 +62,7 @@ const cardData: BentoCardProps[] = [
     color: "#060010",
     title: "Let's Collaborate",
     description:
-      "Open to junior full-stack, .NET and front-end roles from February 2027.",
+      "Open to junior full-stack, .NET and front-end roles.",
     label: "Work Together",
     icon: "🤝",
   },
